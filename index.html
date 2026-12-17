@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deck Composer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Global Page Wrapper -->
+    <div class="page-wrapper">
+
+        <!-- ==========================================
+             HEADER AREA
+             ========================================== -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">🃏</span> <!-- Placeholder icon -->
+                <span class="logo-text">DECK STUDIO</span>
+            </div>
+            <nav class="header-nav">
+                <a href="#" class="about-link">About Deck Studio ⓘ</a>
+            </nav>
+        </header>
+
+        <!-- ==========================================
+         HERO AREA
+         ========================================== -->
+        <section class="hero-section">
+            <div class="hero-content-wrapper">
+                <h1 class="main-title">Deck <span class="highlight-text">Composer</span></h1>
+                <p class="subtitle">Turn moments into conversations. <span aria-hidden="true">✨</span></p>
+            </div>
+            <!-- Div reserved for upcoming Rive hero animation integration -->
+            <div id="riveHeroPlaceholder">Rive Animation Placeholder</div>
+        </section>
+
+        <!-- ==========================================
+         MAIN LAYOUT CONTAINER
+         ========================================== -->
+        <div class="app-container">
+
+            <!-- ==========================================
+             LEFT COLUMN: SETUP AND PREVIEW
+             ========================================== -->
+            <main class="main-content">
+
+                <!-- Deck Setup Area -->
+                <section class="setup-section" id="deck-setup">
+
+                    <!-- Deck Name Input -->
+                    <div class="setup-step">
+                        <label for="deck-name-input" class="step-label">1. NAME YOUR DECK</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="deck-name-input" class="deck-name-input"
+                                placeholder="Name your deck..." value="AFTER HOURS">
+                            <span class="char-count" aria-live="polite">11 / 30 ✧</span>
+                        </div>
+                    </div>
+
+                    <!-- Category Selection -->
+                    <div class="setup-step">
+                        <span class="step-label" id="category-label">2. CHOOSE CATEGORY</span>
+                        <div class="category-filters" id="category-buttons" aria-labelledby="category-label"
+                            role="group">
+                            <button class="category-btn" data-category="fun"><span aria-hidden="true">🙂</span>
+                                Fun</button>
+                            <button class="category-btn active" data-category="deep" aria-pressed="true"><span
+                                    aria-hidden="true">🌙</span> Deep</button>
+                            <button class="category-btn" data-category="naughty"><span aria-hidden="true">🔥</span>
+                                Naughty</button>
+                            <button class="category-btn" data-category="friendship"><span aria-hidden="true">🫂</span>
+                                Friendship</button>
+                            <button class="category-btn" data-category="romantic"><span aria-hidden="true">❤️</span>
+                                Romantic</button>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Preview Card Area -->
+                <section class="preview-section" id="card-preview" aria-labelledby="preview-label">
+                    <h2 class="step-label" id="preview-label">3. PREVIEW CARD</h2>
+
+                    <!-- The Visual Card -->
+                    <div class="preview-card" id="active-preview-card">
+                        <div class="card-header">
+                            <span class="card-category-badge" id="preview-category">
+                                <span aria-hidden="true">🌙</span> Deep
+                            </span>
+                            <span class="card-icon" aria-hidden="true">✨</span>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Quotes representation -->
+                            <span class="quote-mark left" aria-hidden="true">❝</span>
+                            <h3 class="card-question-text" id="preview-question">What's one truth you've never told
+                                anyone?
+                            </h3>
+                            <span class="quote-mark right" aria-hidden="true">❞</span>
+                        </div>
+
+                        <div class="card-footer">
+                            <p class="card-instruction">Tap generate for another <span aria-hidden="true">🔄</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Validation Error Message -->
+                    <p id="deck-error-message" class="error-message" aria-live="polite" style="display: none;"></p>
+
+                    <!-- Card Actions -->
+                    <div class="preview-actions">
+                        <button class="action-btn generate-btn" id="generate-new-card">
+                            <span aria-hidden="true">🔀</span> Generate New Card
+                        </button>
+                        <button class="action-btn add-btn" id="add-to-deck">
+                            <span aria-hidden="true">+</span> Add to Deck
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- ==========================================
+             RIGHT COLUMN: SELECTED DECK SIDEBAR
+             ========================================== -->
+            <aside class="deck-sidebar" id="deck-sidebar" aria-labelledby="sidebar-title">
+
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title" id="sidebar-title"><span aria-hidden="true">🃏</span> YOUR DECK</h2>
+                    <div class="deck-stats">
+                        <div class="progress-circle" aria-hidden="true">
+                            <!-- Placeholder for circular progress -->
+                        </div>
+                        <div class="stats-text">
+                            <span class="card-count" id="current-card-count">0</span><span class="max-count"> /
+                                52</span>
+                            <p class="stats-label">Cards</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List of Selected Cards -->
+                <div class="selected-cards-list" id="selected-cards" aria-live="polite">
+                    <!-- Empty state shown when there are 0 cards -->
+                    <div class="empty-state" id="empty-deck-message">
+                        <p>No cards added yet</p>
+                    </div>
+                    <!-- Selected cards will be injected here dynamically by JavaScript later -->
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="action-btn clear-btn" id="clear-all-cards">
+                        <span aria-hidden="true">🗑️</span> Clear All Cards
+                    </button>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <!-- ==========================================
+         FOOTER / TIPS SECTION
+         ========================================== -->
+        <footer class="app-footer">
+
+            <div class="footer-content">
+                <section class="tips-section" aria-labelledby="tips-title">
+                    <h2 class="tips-title" id="tips-title"><span aria-hidden="true">💡</span> TIPS</h2>
+                    <ul class="tips-grid">
+                        <li class="tip-item">
+                            <span aria-hidden="true">✨</span> Mix categories for the best conversations
+                        </li>
+                        <li class="tip-item">
+                            <span aria-hidden="true">👥</span> Great for dates, game nights, and deep talks
+                        </li>
+                        <li class="tip-item">
+                            <span aria-hidden="true">❤️</span> 52 cards per deck. Endless connections.
+                        </li>
+                    </ul>
+                </section>
+
+                <div class="footer-cta">
+                    <div class="footer-graphics" aria-hidden="true">🃏✨</div>
+                    <div>
+                        <p>Create decks that bring people closer.</p>
+                        <p class="brand-slogan">Your story. Your deck.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                <p>&copy; 2026 Deck Studio. All rights reserved. <span aria-hidden="true">♡</span></p>
+            </div>
+
+        </footer>
+
+    </div> <!-- End of .page-wrapper -->
+
+    <script src="script.js"></script>
+
+    <!-- 
+      ===============================================================
+      ISOLATED RIVE ANIMATION RUNTIME 
+      ===============================================================
+      This sits completely separate from script.js to avoid conflicts.
+      To activate your animation:
+      1. Ensure you have your '.riv' file in your folder.
+      2. Uncomment the code inside the <script> block below.
+      3. Replace 'YOUR_FILE_HERE.riv' with your actual file name.
+    -->
+    <!-- Unpkg CDN link for the Rive Web library -->
+    <script src="https://unpkg.com/@rive-app/canvas@2.11.0"></script>
+    <script>
+        /*
+        // 1. We dynamically create a canvas and replace the placeholder text in the DOM
+        const placeholderDiv = document.getElementById("riveHeroPlaceholder");
+        placeholderDiv.innerHTML = ""; // Clears the "Rive Animation Placeholder" text
+        
+        const riveCanvas = document.createElement("canvas");
+        riveCanvas.style.width = "100%";
+        riveCanvas.style.height = "100%";
+        placeholderDiv.appendChild(riveCanvas);
+  
+        // 2. Initialize Rive on that brand new canvas
+        const heroAnimation = new rive.Rive({
+            src: 'YOUR_FILE_HERE.riv',
+            canvas: riveCanvas,
+            autoplay: true,
+            onLoad: () => {
+                // Once fully loaded, we strip away the dashed border and purple background!
+                placeholderDiv.style.border = "none";
+                placeholderDiv.style.background = "transparent";
+            }
+        });
+        */
+    </script>
+</body>
+
+</html>
